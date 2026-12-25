@@ -1,0 +1,51 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --steam-bg:        #1b2838;
+  --steam-surface:   #2a475e;
+  --steam-elevated:  #1e2d3d;
+  --steam-panel:     #16202d;
+  --steam-border:    #2a3f52;
+  --steam-border-hi: #4c6b8a;
+  --steam-text:      #c7d5e0;
+  --steam-muted:     #8ba2b5;
+  --steam-hint:      #5c7a94;
+  --steam-blue:      #66c0f4;
+  --steam-blue-dim:  #4c91c9;
+  --steam-green:     #57a85b;
+  --steam-amber:     #f5a623;
+  --steam-red:       #e74c3c;
+  --steam-teal:      #57cbde;
+  --font-mono:       'Consolas', 'Menlo', 'Monaco', monospace;
+}
+
+html, body {
+  height: 100%;
+  background: var(--steam-bg);
+  color: var(--steam-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--steam-blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input, select, textarea {
+  font-family: inherit;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--steam-panel); }
+::-webkit-scrollbar-thumb { background: var(--steam-border-hi); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--steam-muted); }

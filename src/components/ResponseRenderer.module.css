@@ -1,0 +1,548 @@
+/* ─── Shared ─────────────────────────────────────────────────────────────── */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.metaPill {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  background: rgba(102, 192, 244, 0.12);
+  color: #66c0f4;
+  border: 1px solid rgba(102, 192, 244, 0.25);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.metaMuted {
+  font-size: 12px;
+  color: var(--steam-hint);
+}
+
+.emptyState {
+  font-size: 13px;
+  color: var(--steam-hint);
+  font-style: italic;
+  padding: 12px 0;
+}
+
+/* ─── Error ──────────────────────────────────────────────────────────────── */
+
+.errorCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(231, 76, 60, 0.08);
+  border: 1px solid rgba(231, 76, 60, 0.25);
+  border-radius: 6px;
+  padding: 14px 16px;
+  color: #e74c3c;
+}
+
+.errorIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.errorTitle {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.errorMsg {
+  font-size: 12px;
+  font-family: var(--font-mono);
+  opacity: 0.85;
+}
+
+/* ─── News ───────────────────────────────────────────────────────────────── */
+
+.newsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.newsCard {
+  background: var(--steam-panel);
+  border: 1px solid var(--steam-border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.15s;
+}
+
+.newsCard:hover {
+  border-color: var(--steam-border-hi);
+}
+
+.newsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.newsFeed {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #66c0f4;
+  background: rgba(102, 192, 244, 0.1);
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.newsDate {
+  font-size: 11px;
+  color: var(--steam-hint);
+}
+
+.newsTitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--steam-text);
+  text-decoration: none;
+  line-height: 1.4;
+  transition: color 0.12s;
+}
+
+.newsTitle:hover {
+  color: #66c0f4;
+  text-decoration: none;
+}
+
+.newsAuthor {
+  font-size: 11px;
+  color: var(--steam-hint);
+}
+
+.newsBody {
+  font-size: 12px;
+  color: var(--steam-muted);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ─── Achievement Percentages ────────────────────────────────────────────── */
+
+.achievementList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.achievementRow {
+  display: grid;
+  grid-template-columns: 220px 1fr 52px;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(42, 63, 82, 0.5);
+}
+
+.achNameWrap {
+  overflow: hidden;
+}
+
+.achName {
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: var(--steam-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.achBarWrap {
+  height: 6px;
+  background: var(--steam-border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.achBar {
+  height: 100%;
+  width: var(--bar-width);
+  background: var(--bar-color);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+.achPct {
+  font-size: 12px;
+  color: var(--steam-muted);
+  text-align: right;
+  font-family: var(--font-mono);
+}
+
+/* ─── Player Summary ─────────────────────────────────────────────────────── */
+
+.playerList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.playerCard {
+  background: var(--steam-panel);
+  border: 1px solid var(--steam-border);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.playerTop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.playerAvatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 2px solid var(--steam-border-hi);
+  flex-shrink: 0;
+}
+
+.playerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.playerName {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--steam-text);
+  text-decoration: none;
+  transition: color 0.12s;
+}
+
+.playerName:hover {
+  color: #66c0f4;
+  text-decoration: none;
+}
+
+.playerRealname {
+  font-size: 12px;
+  color: var(--steam-muted);
+}
+
+.stateDot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--steam-muted);
+}
+
+.stateDot::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dot-color, #5c7a94);
+}
+
+.playerMeta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--steam-border);
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metaKey {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--steam-hint);
+}
+
+.metaVal {
+  font-size: 12px;
+  color: var(--steam-text);
+}
+
+/* ─── Player Achievements ────────────────────────────────────────────────── */
+
+.achSummary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.achSummaryLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.achGameName {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--steam-text);
+}
+
+.achSummaryMuted {
+  font-size: 11px;
+  color: var(--steam-hint);
+  font-family: var(--font-mono);
+}
+
+.achSummaryRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.achCount {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--steam-text);
+  line-height: 1;
+}
+
+.achCount span {
+  font-size: 14px;
+  color: var(--steam-hint);
+}
+
+.achPctLabel {
+  font-size: 11px;
+  color: var(--steam-muted);
+}
+
+.progressTrack {
+  height: 6px;
+  background: var(--steam-border);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.progressFill {
+  height: 100%;
+  width: var(--fill-width);
+  background: #57a85b;
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+.achGroupLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--steam-hint);
+  margin-bottom: 8px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.achGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.achChip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  min-width: 0;
+}
+
+.achChipUnlocked {
+  background: rgba(87, 168, 91, 0.1);
+  border: 1px solid rgba(87, 168, 91, 0.25);
+}
+
+.achChipLocked {
+  background: var(--steam-panel);
+  border: 1px solid var(--steam-border);
+  opacity: 0.7;
+}
+
+.achChipName {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--steam-text);
+  white-space: nowrap;
+}
+
+.achChipDate {
+  font-size: 10px;
+  color: #57a85b;
+}
+
+/* ─── Recent Games ───────────────────────────────────────────────────────── */
+
+.gameList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gameCard {
+  background: var(--steam-panel);
+  border: 1px solid var(--steam-border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s;
+}
+
+.gameCard:hover {
+  border-color: var(--steam-border-hi);
+}
+
+.gameLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gameIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.gameIconFallback {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  background: var(--steam-surface);
+  border: 1px solid var(--steam-border-hi);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--steam-muted);
+  flex-shrink: 0;
+}
+
+.gameName {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--steam-text);
+}
+
+.gameAppId {
+  font-size: 11px;
+  color: var(--steam-hint);
+  font-family: var(--font-mono);
+  margin-top: 2px;
+}
+
+.gameStats {
+  display: flex;
+  gap: 20px;
+}
+
+.gameStat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gameStatLabel {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--steam-hint);
+}
+
+.gameStatVal {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--steam-text);
+}
+
+.gameBarWrap {
+  height: 4px;
+  background: var(--steam-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.gameBar {
+  height: 100%;
+  width: var(--bar-pct);
+  background: #66c0f4;
+  border-radius: 2px;
+}
+
+.gamePlatforms {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.platformTag {
+  font-size: 10px;
+  color: var(--steam-hint);
+  background: var(--steam-border);
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+/* ─── Fallback ───────────────────────────────────────────────────────────── */
+
+.fallback {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--steam-muted);
+  white-space: pre;
+  overflow-x: auto;
+}
